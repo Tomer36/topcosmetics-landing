@@ -31,7 +31,7 @@ One Astro file serves every language. Files live in `src/pages/[...lang]/`.
 3. Team (`Therapists`)
 4. Why us
 5. Gallery (first 6 photos and a "all photos" button)
-6. Google review (`Review`)
+6. Google reviews (`Review`): rating summary, quoted reviews from `reviews` in `site.ts` (swipeable row on phones, 3 columns on desktop), "rate us" button
 7. Opening hours and contact
 
 ### Where things go
@@ -39,7 +39,7 @@ One Astro file serves every language. Files live in `src/pages/[...lang]/`.
 | Change | Put it in |
 | --- | --- |
 | Any visible text | `src/i18n/he.json` **and** `src/i18n/ar.json`, with the same keys |
-| Business facts (phone, address, hours, links, services, team) | `src/config/site.ts` (the only place they are written) |
+| Business facts (phone, address, hours, links, services, team, Google rating and quoted reviews) | `src/config/site.ts` (the only place they are written) |
 | A block used on more than one page | a component in `src/components/` |
 | Styles | `src/styles/global.css`, in a section with a `/* ---------- Name ---------- */` heading |
 | `<head>`, SEO, JSON-LD | `src/layouts/Base.astro`, `src/config/schema.ts` |

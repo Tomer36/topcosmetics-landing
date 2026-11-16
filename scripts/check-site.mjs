@@ -61,6 +61,8 @@ for (const file of pages) {
     .replace(/<script[\s\S]*?<\/script>/g, '')
     .replace(/<style[\s\S]*?<\/style>/g, '')
     .replace(/<a\b[^>]*hreflang[\s\S]*?<\/a>/g, '')
+    // quotes kept in the language they were written in (Google reviews)
+    .replace(/<(blockquote|bdi)\b[^>]*\blang="[^"]+"[\s\S]*?<\/\1>/g, '')
     .replace(/<[^>]+>/g, ' ');
   const foreign = visible.match(new RegExp(OTHER_SCRIPT[lang], 'g'));
   if (foreign) errs.push(`text in the other script: ${[...new Set(foreign)].slice(0, 6).join(' ')}`);

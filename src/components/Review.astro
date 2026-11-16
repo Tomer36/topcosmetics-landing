@@ -1,9 +1,10 @@
 ---
-// Home page: asks visitors to leave a Google review. Hidden when `googleReview`
-// in src/config/site.ts is empty.
+// Home page: Google rating summary, quoted Google reviews and a "rate us" button.
+// Data: googleRating, googleProfile, googleReview and reviews in src/config/site.ts
+// (updated by hand). Hidden when `googleReview` is empty.
 import Icon from './Icon.astro';
-import { site } from '../config/site';
-import { useTranslations, type Locale } from '../i18n';
+import { reviews, site } from '../config/site';
+import { fill, useTranslations, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -11,6 +12,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const r = t.home.review;
+const rating = site.googleRating;
+const dirOf = (lang: string) => (lang === 'en' ? 'ltr' : 'rtl');
+// names are written in the reviewer's own script
+const nameLang = (name: string) => (/[֐-׿]/.test(name) ? 'he' : /[؀-ۿ]/.test(name) ? 'ar' : 'en');
 ---
 
 {
@@ -18,27 +24,63 @@ const t = useTranslations(locale);
     <section class="section" aria-labelledby="review-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="review-title">{t.home.review.title}</h2>
-          <p>{t.home.review.text}</p>
+          <h2 id="review-title">{r.title}</h2>
+          <p>{r.lead}</p>
         </div>
-        <div class="card review">
-          <div class="review-brand">
-            <span class="icon-badge">
-              <Icon name="google" size={20} />
-            </span>
+
+        <div class="card review-summary">
+          <div class="review-score">
+            <strong dir="ltr">{rating.value}</strong>
             <div>
-              <span class="review-name">Google</span>
-              <!-- Decorative: not a rating, just the familiar five-star cue. -->
-              <span class="review-stars" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={18} />)}
+              <span class="review-stars" role="img" aria-label={fill(r.rating, { rating: rating.value })}>
+                {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={20} />)}
               </span>
+              <a href={site.googleProfile} target="_blank" rel="noopener">
+                {fill(r.count, { count: String(rating.count) })}
+              </a>
             </div>
           </div>
-          <a class="btn btn-primary" href={site.googleReview} target="_blank" rel="noopener">
-            <Icon name="star" />
-            {t.home.review.button}
-          </a>
+          <div class="review-ask">
+            <p>{r.askText}</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href={site.googleReview} target="_blank" rel="noopener">
+                <Icon name="star" />
+                {r.button}
+              </a>
+              <a class="btn btn-secondary" href={site.googleProfile} target="_blank" rel="noopener">
+                {r.all}
+                <Icon name="arrow" class="icon-dir" />
+              </a>
+            </div>
+          </div>
         </div>
+
+        <ul class="review-list">
+          {
+            reviews.map((item) => (
+              <li>
+                <figure class="card review-card">
+                  <span class="review-stars" aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={16} />)}
+                  </span>
+                  <blockquote lang={item.lang} dir={dirOf(item.lang)}>
+                    <p>{item.text}</p>
+                  </blockquote>
+                  <figcaption>
+                    <bdi class="review-avatar" lang={nameLang(item.name)} aria-hidden="true">
+                      {item.name.charAt(0)}
+                    </bdi>
+                    <bdi class="review-author" lang={nameLang(item.name)}>{item.name}</bdi>
+                    <span class="review-source">
+                      <Icon name="google" size={16} />
+                      Google
+                    </span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
   )

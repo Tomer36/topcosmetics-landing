@@ -37,6 +37,9 @@ export const site = {
   googleProfile: 'https://share.google/hfwirWEPWsSqrOS1o',
   // Opens the "write a review" box on the Google Business Profile.
   googleReview: 'https://g.page/r/CUMpIM8FiJnxEBM/review',
+  // Shown in the reviews section on the home page. Update by hand from the
+  // Google Business Profile (rating, count and the quoted reviews).
+  googleRating: { value: '5.0', count: 20 },
 
   // Leave a value empty to hide it.
   social: {
@@ -64,6 +67,42 @@ export const site = {
   // "Powered by" credit at the bottom of the footer.
   credit: { name: 'Web Reflect', url: 'https://web-reflect.com' },
 } as const;
+
+// Google reviews quoted on the home page, in the language they were written in
+// (shown as-is on both language versions), copied word for word; "…" marks a
+// review Google cuts short. All are 5 stars. Names: first name and last initial.
+export const reviews = [
+  {
+    name: 'Roseanne N.',
+    lang: 'en',
+    text: 'Best of the best professional treatment. Been with them for almost 15 years, truly amazing service, amazing staff.',
+  },
+  {
+    name: 'Sohier B.',
+    lang: 'ar',
+    text: 'تجربة مميزة وشغل من القلب، قمة المهنية والرقي بالتعامل والاحلى نتائج ولا أروع',
+  },
+  {
+    name: 'שיראז ט.',
+    lang: 'he',
+    text: 'אחרי 12 שנים שאני לקוחה קבועה אצל עביר, יכולה להגיד שבזכות המידע, המקצועיות והיחס אני ממשיכה לבוא ולא מוותרת.',
+  },
+  {
+    name: 'Nora Z.',
+    lang: 'ar',
+    text: 'طاقم ولا اروع، مهني وبلايم كل علاج للحالة و مش بس بهدف التسويق. بتفوت عالعيادة بتحس حالك فايت عا سبا…',
+  },
+  {
+    name: 'Aida D.',
+    lang: 'ar',
+    text: 'احلى طاقم واحلى مكان، مهنية، تعامل ونتائج رائعه، بنصح كل واحدة',
+  },
+  {
+    name: 'Nivin A.',
+    lang: 'he',
+    text: 'שילוב של מקצוענות על, בנוסף לאווירה נעימה מרגיעה…',
+  },
+] as const;
 
 // Order here = order on the home page, footer and sitemap.
 // Texts for each slug live in src/i18n/*.json under "services".
