@@ -18,6 +18,11 @@ Options -Indexes
   RewriteRule ^ https://topcosmeticsclinic.com%{REQUEST_URI} [L,R=301]
 </IfModule>
 
+# Short WhatsApp links: /whatsapp and /wa. 302 (temporary) so the number or
+# message can change later. The target is already percent-encoded: keep it
+# exactly as is (mod_rewrite would mangle the %-sequences, so use mod_alias).
+RedirectMatch 302 ^/(whatsapp|wa)/?$ https://wa.me/972527320207?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9
+
 # Cache: hashed assets for a year, HTML never stale
 <IfModule mod_headers.c>
   <FilesMatch "\.(woff2|webp|avif|jpg|jpeg|png|svg|ico|css|js)$">
